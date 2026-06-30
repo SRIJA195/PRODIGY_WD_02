@@ -1,0 +1,195 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #14181f;
+  --paper: #f5f4f0;
+  --accent: #e8623a;
+  --lap: #2f8f5b;
+  --muted: #6b7280;
+  --hairline: #e2e0d9;
+  --card: #ffffff;
+
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+}
+
+body {
+  font-family: var(--font-ui);
+  background-color: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.app {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.app-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.display {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2.8rem, 11vw, 4.2rem);
+  font-weight: 500;
+  color: var(--ink);
+  background-color: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  padding: 40px 16px;
+  margin-bottom: 28px;
+  letter-spacing: 0.01em;
+}
+
+.display .ms {
+  font-size: 0.5em;
+  color: var(--muted);
+}
+
+.display .colon {
+  margin: 0 2px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 16px 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 10px 22px -10px rgba(232, 98, 58, 0.6);
+}
+
+.btn-primary.is-running {
+  background-color: var(--ink);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.laps-section {
+  text-align: left;
+}
+
+.laps-list {
+  list-style: none;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background-color: var(--card);
+}
+
+.laps-list:empty {
+  display: none;
+}
+
+.lap-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.lap-item:last-child {
+  border-bottom: none;
+}
+
+.lap-number {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  color: var(--muted);
+  min-width: 64px;
+}
+
+.lap-time {
+  color: var(--ink);
+}
+
+.lap-item.fastest .lap-time {
+  color: var(--lap);
+  font-weight: 500;
+}
+
+.lap-item.slowest .lap-time {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.laps-empty {
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-align: center;
+  padding: 24px 12px;
+}
+
+@media (max-width: 420px) {
+  .display {
+    padding: 32px 12px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}

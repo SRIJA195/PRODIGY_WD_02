@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+    <h1 class="app-title">Stopwatch</h1>
+
+    <div class="display" id="display" aria-live="off">
+      <span id="minutes">00</span><span class="colon">:</span><span id="seconds">00</span><span class="ms">.<span id="milliseconds">00</span></span>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-secondary" id="lapBtn" disabled>Lap</button>
+      <button class="btn btn-primary" id="startPauseBtn">Start</button>
+      <button class="btn btn-secondary" id="resetBtn" disabled>Reset</button>
+    </div>
+
+    <section class="laps-section" aria-label="Lap times">
+      <ul class="laps-list" id="lapsList"></ul>
+      <p class="laps-empty" id="lapsEmpty">No laps yet — start the stopwatch and tap Lap to record one.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
